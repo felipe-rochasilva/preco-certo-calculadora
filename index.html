@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora Preço Certo — Confeiteira MEI</title>
+<meta name="description" content="Calcule custo completo, preço mínimo e preço sugerido com margem para seus doces. Sem achismo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora Preço Certo — Confeiteira MEI">
+<meta property="og:description" content="Custo completo, preço mínimo e preço sugerido com margem, na hora.">
+<meta property="og:url" content="https://felipe-rochasilva.github.io/preco-certo-calculadora/">
+<meta property="og:image" content="https://felipe-rochasilva.github.io/preco-certo-calculadora/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='bold'%3ER%24%3C/text%3E%3C/svg%3E">
 <style>
 :root{--teal:#0f766e;--dark:#0b3d3a;--cream:#f7f4ec;--mustard:#eab308;--mint:#d9f2e6}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--dark)}
@@ -22,6 +30,7 @@ input{width:100%;padding:13px 14px;border:2px solid #cbd5d1;border-radius:14px;f
 .badge{display:inline-block;background:var(--mustard);color:var(--dark);font-weight:800;border-radius:999px;padding:6px 10px;margin-bottom:12px}
 input[type=range]{padding:0;border:0;accent-color:var(--teal);height:36px}.marginRow{display:flex;align-items:center;gap:12px}.marginRow input[type=number]{width:110px}.marginRow output{font-weight:800;font-size:20px;min-width:58px;text-align:right}button{width:100%;border:0;border-radius:16px;padding:15px;background:var(--dark);color:#fff;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px}}
+.compare{margin-top:16px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:11px 10px;border-bottom:1px solid #d8e2de;text-align:left;white-space:nowrap}th{background:var(--mint);color:var(--dark)}.remove{width:auto;margin:0;padding:8px 11px;background:#fff;color:var(--dark);border:2px solid #cbd5d1}.secondary{background:#fff;color:var(--dark);border:2px solid var(--teal)}
 </style>
 </head>
 <body>
@@ -34,25 +43,37 @@ input[type=range]{padding:0;border:0;accent-color:var(--teal);height:36px}.margi
 <div class="grid">
 <section class="card">
 <h2>Receita / lote</h2>
-<label>Nome do produto</label><input id="nome" value="Brigadeiro gourmet" placeholder="Ex.: brigadeiro gourmet">
-<label>Quantidade no lote</label><input id="qtd" type="number" min="1" step="1" value="25">
-<label>Custo dos ingredientes do lote (R$)</label><input id="ing" type="number" min="0" step="0.01" value="37.53">
-<label>Embalagem do lote (R$)</label><input id="emb" type="number" min="0" step="0.01" value="2.50">
-<label>Mão de obra do lote (R$)</label><input id="mao" type="number" min="0" step="0.01" value="20">
-<label>Energia/gás + perdas (R$)</label><input id="extra" type="number" min="0" step="0.01" value="3">
-<label>Margem desejada</label><div class="marginRow"><input id="margemSlider" type="range" min="0" max="80" step="1" value="30" aria-label="Margem desejada"><output id="margemOut">30%</output><input id="margem" type="number" min="0" max="80" step="1" value="30" aria-label="Margem desejada em porcentagem"></div><p class="small">Arraste para ver o preço sugerido mudar na hora.</p>
-<label>Preço que você cobra hoje por unidade (R$)</label><input id="atual" type="number" min="0" step="0.01" value="4.50">
+<label for="nome">Nome do produto</label><input id="nome" value="Brigadeiro gourmet" placeholder="Ex.: brigadeiro gourmet">
+<label for="qtd">Quantidade no lote</label><input id="qtd" type="number" inputmode="decimal" min="1" step="1" value="25">
+<label for="ing">Custo dos ingredientes do lote (R$)</label><input id="ing" type="number" inputmode="decimal" min="0" step="0.01" value="37.53">
+<label for="emb">Embalagem do lote (R$)</label><input id="emb" type="number" inputmode="decimal" min="0" step="0.01" value="2.50">
+<label for="mao">Mão de obra do lote (R$)</label><input id="mao" type="number" inputmode="decimal" min="0" step="0.01" value="20">
+<label for="extra">Energia/gás + perdas (R$)</label><input id="extra" type="number" inputmode="decimal" min="0" step="0.01" value="3">
+<label for="margemSlider">Margem desejada (sobre o preço de venda)</label><div class="marginRow"><input id="margemSlider" type="range" min="0" max="80" step="1" value="35" aria-label="Margem desejada"><output id="margemOut">35%</output><input id="margem" type="number" inputmode="decimal" min="0" max="80" step="1" value="30" aria-label="Margem desejada em porcentagem"></div><p class="small">Arraste para ver o preço sugerido mudar na hora.</p>
+<label for="atual">Preço que você cobra hoje por unidade (R$)</label><input id="atual" type="number" inputmode="decimal" min="0" step="0.01" value="4.50">
 </section>
 <section class="card">
 <h2>Resultado</h2>
 <div class="result"><span>Custo completo por unidade</span><strong id="custo">R$ 0,00</strong></div>
-<div class="result"><span>Preço mínimo</span><strong id="minimo">R$ 0,00</strong></div>
+<div class="result"><span>Preço mínimo (custo + 5% de folga)</span><strong id="minimo">R$ 0,00</strong></div>
 <div class="result"><span>Preço sugerido com margem</span><strong id="sugerido">R$ 0,00</strong></div>
 <div class="result"><span>No seu preço atual</span><strong id="lucro">R$ 0,00</strong><span class="small" id="margemAtual"></span></div>
-<button id="copiar">Copiar resumo para WhatsApp</button>
+<button id="salvar">Salvar para comparar</button>
+<button id="copiar" class="secondary">Copiar resumo para WhatsApp</button>
 <p class="small">Use como apoio de decisão. Confira ingredientes, rendimento e tempo real antes de passar o preço para a cliente.</p>
 </section>
 </div>
+<footer class="small" style="margin-top:20px;text-align:center">Preço Certo da Confeiteira MEI · Insightful Data</footer>
+<section class="card compare">
+<h2>Comparações salvas</h2>
+<p class="small">Salve produtos diferentes para comparar custo, preço mínimo, preço sugerido e lucro no preço atual. Fica salvo neste navegador.</p>
+<div class="tableWrap"><table>
+<thead><tr><th>Produto</th><th>Custo/un.</th><th>Mínimo</th><th>Sugerido</th><th>Margem</th><th>Preço atual</th><th>Lucro/un.</th><th></th></tr></thead>
+<tbody id="comparacoes"></tbody>
+</table></div>
+<p class="small" id="vazio">Nenhuma comparação salva ainda.</p>
+<button id="limpar" class="secondary">Limpar comparações</button>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -86,6 +107,29 @@ $('copiar').addEventListener('click',async()=>{
  const txt=`${r.nome}\nCusto completo por unidade: ${money(r.custo)}\nPreço mínimo: ${money(r.minimo)}\nPreço sugerido: ${money(r.sugerido)}\nPreço atual: ${money(r.atual)} | lucro aprox.: ${money(r.lucro)} por unidade`;
  try{await navigator.clipboard.writeText(txt);$('copiar').textContent='Resumo copiado';setTimeout(()=>$('copiar').textContent='Copiar resumo para WhatsApp',1800);}catch(e){alert(txt)}
 });
+const KEY='preco-certo-comparacoes-v1';
+function loadRows(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function renderRows(){
+ const rows=loadRows(); const tb=$('comparacoes'); tb.innerHTML='';
+ $('vazio').style.display=rows.length?'none':'block';
+ rows.forEach((r,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${r.nome}</td><td>${money(r.custo)}</td><td>${money(r.minimo)}</td><td><strong>${money(r.sugerido)}</strong></td><td>${r.margem}%</td><td>${money(r.atual)}</td><td>${money(r.lucro)}</td><td><button class="remove" data-i="${i}">Remover</button></td>`;
+  tb.appendChild(tr);
+ });
+ tb.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{
+  const rows=loadRows(); rows.splice(Number(b.dataset.i),1); localStorage.setItem(KEY,JSON.stringify(rows)); renderRows();
+ }));
+}
+$('salvar').addEventListener('click',()=>{
+ const r=calc(); const rows=loadRows();
+ rows.push({...r,margem:Number($('margem').value)||0});
+ localStorage.setItem(KEY,JSON.stringify(rows)); renderRows();
+ $('salvar').textContent='Salvo na comparação'; setTimeout(()=>$('salvar').textContent='Salvar para comparar',1600);
+ document.querySelector('.compare').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('limpar').addEventListener('click',()=>{localStorage.removeItem(KEY);renderRows();});
+renderRows();
 calc();
 </script>
 </body>
